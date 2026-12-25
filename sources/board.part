@@ -6,16 +6,16 @@ part "Motherboard" {
   // rough: plain stand-in for a part the user already owns
   sketch plan on yz(99 mm) {
     // H97M-E: 244 mm along the rear edge, 198 mm deep (ASUS manual)
-    pcb = rect(198.12 mm, 243.84 mm, center: [22.94 mm, 266.70 mm])
+    pcb = rect(198.12 mm, 243.84 mm, center: [22.94 mm, 222.25 mm])
   }
   pcb = extrude(plan, 1.6 mm)
   sketch screw_plan on yz(101 mm) {
-    s_f = circle(d: 3.96 mm, center: [88.98 mm, 382.27 mm])
-    s_j = circle(d: 3.96 mm, center: [-43.1 mm, 382.27 mm])
-    s_c = circle(d: 3.96 mm, center: [111.84 mm, 224.79 mm])
-    s_h = circle(d: 3.96 mm, center: [-43.1 mm, 224.79 mm])
-    s_b = circle(d: 3.96 mm, center: [111.84 mm, 179.07 mm])
-    s_r = circle(d: 3.96 mm, center: [-43.1 mm, 158.75 mm])
+    s_f = circle(d: 3.96 mm, center: [88.98 mm, 337.82 mm])
+    s_j = circle(d: 3.96 mm, center: [-43.1 mm, 337.82 mm])
+    s_c = circle(d: 3.96 mm, center: [111.84 mm, 180.34 mm])
+    s_h = circle(d: 3.96 mm, center: [-43.1 mm, 180.34 mm])
+    s_b = circle(d: 3.96 mm, center: [111.84 mm, 134.62 mm])
+    s_r = circle(d: 3.96 mm, center: [-43.1 mm, 114.3 mm])
   }
   screws = cut(screw_plan, depth: 3 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

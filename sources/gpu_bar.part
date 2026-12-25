@@ -4,7 +4,7 @@ part "Graphics card ledge" {
   color "#e0872f"
   made by print(walls: 4, infill: 30)
   // rough: height of the card's underside depends on which slot it is in; slots give about 10 mm each way
-  param ledge = 196 mm in 186..206 mm "Card underside height"
+  param ledge = 151.55 mm in 141.55..161.55 mm "Card underside height"
   // bar that bolts across the rails, outside the tray flange
   sketch bar_plan on xz(124.4 mm) { outline = rect(252 mm, 22 mm, center: [0, ledge - 11 mm]) }
   bar = extrude(bar_plan, 4 mm)
