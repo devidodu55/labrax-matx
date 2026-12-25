@@ -1,0 +1,10 @@
+partdown 3
+part "Processor cooler" {
+  material "Stand-in" (density: 500 kg/m3)
+  color "#b9bec4"
+  bought
+  // rough: plain stand-in for a part the user already owns
+  sketch plan on yz(99 mm) { outline = rect(95 mm, 110 mm, center: [42 mm, 305 mm]) }
+  body = extrude(plan, 140 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

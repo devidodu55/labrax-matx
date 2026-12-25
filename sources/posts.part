@@ -1,0 +1,10 @@
+partdown 3
+part "Lab Rax post" {
+  material "Stand-in" (density: 500 kg/m3)
+  color "#8a8f98"
+  bought
+  // rough: plain stand-in for the user's printed rack posts; their real shape is not drawn
+  sketch plan on xy { a = rect(20 mm, 15 mm) }
+  post = extrude(plan, 400.05 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

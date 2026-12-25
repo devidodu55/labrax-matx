@@ -1,0 +1,58 @@
+partdown 3
+part "Upper board tray" {
+  material "PETG"
+  color "#2f6f8f"
+  made by print(walls: 4, infill: 30)
+  // why: printed standing as drawn, 248.8 mm long, to fit the P2S bed
+  sketch plate_plan on yz(107 mm) { outline = rect(248.8 mm, 132.85 mm, center: [0, 333.500 mm]) }
+  // wall that carries the motherboard
+  plate = extrude(plate_plan, 4 mm)
+  // flange on the front rail face
+  sketch front_plan on xz(120.4 mm) { outline = rect(19 mm, 132.85 mm, center: [116.5 mm, 333.500 mm]) }
+  front_ear = extrude(front_plan, 4 mm)
+  // flange on the rear rail face
+  sketch rear_plan on xz(-124.4 mm) { outline = rect(19 mm, 132.85 mm, center: [116.5 mm, 333.500 mm]) }
+  rear_ear = extrude(rear_plan, 4 mm)
+  // why: two ribs on the outer face stop the thin wall bowing under the cooler. Their 45 degree underside prints with no support, and they pass between the posts
+  sketch top_rib_plan on xz(103 mm) { g = polygon([[111 mm, 362 mm], [117 mm, 368 mm], [117 mm, 377 mm], [111 mm, 377 mm]]) }
+  top_rib = extrude(top_rib_plan, 206 mm, down: true)
+  sketch low_rib_plan on xz(103 mm) { g = polygon([[111 mm, 269 mm], [117 mm, 275 mm], [117 mm, 281 mm], [111 mm, 281 mm]]) }
+  low_rib = extrude(low_rib_plan, 206 mm, down: true)
+  // standoffs under the micro-ATX screw holes: this 198 mm deep board uses F and J here
+  // why: M is past its front edge and is kept for a full-depth board
+  sketch boss_plan on yz(100.6 mm) {
+    boss_f = circle(d: 9 mm, center: [88.98 mm, 382.27 mm])
+    boss_j = circle(d: 9 mm, center: [-43.1 mm, 382.27 mm])
+    boss_m = circle(d: 9 mm, center: [-115.49 mm, 382.27 mm])
+  }
+  bosses = extrude(boss_plan, 6.6 mm)
+  // why: a 45 degree rib under each standoff, so that it prints with no support. The board only meets the round end
+  gusset_f = rib([[100.6 mm, 379.27 mm], [107 mm, 372.87 mm]], on: xz(-88.98 mm), thickness: 5 mm)
+  gusset_j = rib([[100.6 mm, 379.27 mm], [107 mm, 372.87 mm]], on: xz(43.1 mm), thickness: 5 mm)
+  gusset_m = rib([[100.6 mm, 379.27 mm], [107 mm, 372.87 mm]], on: xz(115.49 mm), thickness: 5 mm)
+  // pilot holes for the case's own motherboard screws
+  sketch pilot_plan on yz(108.6 mm) {
+    pilot_f = circle(d: 2.8 mm, center: [88.98 mm, 382.27 mm])
+    pilot_j = circle(d: 2.8 mm, center: [-43.1 mm, 382.27 mm])
+    pilot_m = circle(d: 2.8 mm, center: [-115.49 mm, 382.27 mm])
+  }
+  pilots = cut(pilot_plan, depth: 8 mm)
+  // M6 holes on the 10 inch rail pattern
+  sketch rail_plan on xz {
+    m6_0 = circle(d: 6.5 mm, center: [118.26 mm, 273.05 mm])
+    m6_1 = circle(d: 6.5 mm, center: [118.26 mm, 333.375 mm])
+    m6_2 = circle(d: 6.5 mm, center: [118.26 mm, 393.7 mm])
+  }
+  rail_holes = cut(rail_plan)
+  // openings save filament and let air reach the back of the board
+  // why: each is under 50 mm wide, so its top edge prints as a bridge with no support
+  sketch window_plan on yz(111 mm) {
+    w1 = rect(42 mm, 75 mm, center: [-74 mm, 320 mm], corner: 10 mm)
+    w2 = rect(42 mm, 75 mm, center: [-24.7 mm, 320 mm], corner: 10 mm)
+    w3 = rect(42 mm, 75 mm, center: [24.7 mm, 320 mm], corner: 10 mm)
+    w4 = rect(42 mm, 75 mm, center: [74 mm, 320 mm], corner: 10 mm)
+  }
+  windows = cut(window_plan, depth: 4 mm)
+  frame print_bed = place(plate.side(bottom), at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
