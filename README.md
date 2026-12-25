@@ -9,9 +9,21 @@ Six pièces imprimables pour monter les composants d'un ancien PC tour dans un r
 > - Tenez les enfants, les animaux et les objets métalliques à distance.
 > - Vérifiez l'état d'une alimentation d'occasion avant de la laisser tourner en permanence.
 
-![Les six supports](images/supports.png)
+## Qu'est-ce qu'on imprime ?
 
-![Vue d'ensemble avec le PC](images/vue_ensemble.png)
+**Seulement 6 pièces** de ce dépôt (dossier `3mf/`). Les 4 montants gris et les cadres visibles sur le résultat final sont **ceux du Lab Rax** : ne les imprimez pas depuis ici, ils s'impriment avec les fichiers de son créateur. Les composants du PC ne s'impriment pas non plus.
+
+![Les 6 pièces à imprimer](vue/pieces_a_imprimer.png)
+
+[Tourner les 6 pièces en 3D, en couleur](https://3dviewer.net/#model=https://raw.githubusercontent.com/devidodu55/labrax-matx/main/vue/pieces_a_imprimer.glb)
+
+## Le résultat final
+
+![Le rack terminé avec le PC](vue/resultat_final.png)
+
+[Tourner le rack terminé en 3D, en couleur](https://3dviewer.net/#model=https://raw.githubusercontent.com/devidodu55/labrax-matx/main/vue/resultat_final.glb)
+
+C'est une **illustration** : le Lab Rax et les composants sont simplifiés, leur forme réelle diffère. Seules les 6 pièces à imprimer viennent du modèle de conception.
 
 ## Matériel prévu
 
@@ -40,16 +52,14 @@ Pour un autre matériel, les supports seront probablement à adapter.
 |---|---|
 | `3mf/` | Un plateau prêt à trancher par pièce |
 | `stl/` | Les six pièces, orientées pour l'impression |
-| `step/` | Les mêmes pièces au format CAO, plus l'ensemble |
+| `step/` | Les mêmes pièces au format CAO |
 | `sources/` | Sources de conception (langage CAO Partdown) |
-| `images/` | Aperçus |
-
-`vue_ensemble` (STL et STEP) sert **uniquement à regarder** : ne l'imprimez pas. Les composants du PC et les montants y sont de simples blocs.
+| `vue/` | Images et modèles 3D en couleur, **à regarder seulement** |
 
 ## Voir les modèles
 
-- Sur GitHub : cliquez sur un fichier `.stl`, une vue 3D s'affiche.
-- En ligne : [3dviewer.net](https://3dviewer.net) ouvre les STL, 3MF et STEP (glissez-déposez le fichier).
+- Sur GitHub : les images ci-dessus, et un clic sur un fichier `.stl` pour le voir en 3D (sans couleurs).
+- En couleur : les deux liens 3D ci-dessus (site 3dviewer.net), ou glissez-y n'importe quel STL, 3MF, STEP ou GLB.
 - Pour imprimer : Bambu Studio, avec les fichiers `3mf/`.
 
 ## Impression
