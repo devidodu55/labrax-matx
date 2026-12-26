@@ -1,0 +1,11 @@
+partdown 3
+part "Board spacer ring" {
+  material "PETG"
+  color "#e6c229"
+  made by print(walls: 4, infill: 30)
+  // why: sits between the tray wall and the motherboard at the usual 6.4 mm standoff height. It takes the push when a card or a RAM stick goes in, which the pin alone could not
+  sketch plan on yz(100.6 mm) { ring = circle(d: 10 mm) - circle(d: 7.4 mm) }
+  spacer = extrude(plan, 6.4 mm)
+  frame print_bed = place(spacer.start, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

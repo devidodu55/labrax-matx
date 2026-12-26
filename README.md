@@ -1,5 +1,7 @@
 # Supports Lab Rax 10″ pour un PC micro-ATX
 
+> **Nouvelle version :** les plateaux à imprimer à plat sont dans [`v2/`](v2/README.md). La première version reste ci-dessous et dans les dossiers d'origine, mais ses plateaux 3 et 4, imprimés debout, se sont décollés à l'impression.
+
 Six pièces imprimables pour monter les composants d'un ancien PC tour dans un rack 10 pouces Lab Rax (créé par mklements).
 
 > ⚠️ **Prototype : jamais imprimé ni monté en réel.** Faites vérifier la conception par une personne qualifiée avant de l'utiliser.

@@ -1,0 +1,12 @@
+partdown 3
+part "Graphics card" {
+  material "Stand-in" (density: 500 kg/m3)
+  color "#444b55"
+  bought
+  // rough: plain stand-in for a part the user already owns
+  sketch plan on xy(151.55 mm) { outline = rect(130 mm, 255 mm, center: [24 mm, -5.5 mm]) }
+  card = extrude(plan, 35 mm)
+  sketch edge_plan on xy(167.55 mm) { outline = rect(10 mm, 89 mm, center: [94 mm, 35 mm]) }
+  edge = extrude(edge_plan, 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

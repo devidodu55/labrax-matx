@@ -1,0 +1,53 @@
+partdown 3
+part "Upper board tray" {
+  material "PETG"
+  color "#2f6f8f"
+  made by print(walls: 4, infill: 30)
+  // why: printed flat on its inner face with the flanges up, so the whole wall grips the bed. Standing on its edge it came loose three times
+  sketch plate_plan on yz(107 mm) { outline = rect(248.8 mm, 132.85 mm, center: [0, 289.05 mm]) }
+  // wall that carries the motherboard
+  plate = extrude(plate_plan, 4 mm)
+  // flange on the front rail face
+  sketch front_plan on xz(120.4 mm) { outline = rect(19 mm, 132.85 mm, center: [116.5 mm, 289.05 mm]) }
+  front_ear = extrude(front_plan, 4 mm)
+  // why: a thicker root on the cooler's side, where the weight pulls the printed layers apart. It stops short of the screw heads
+  sketch root_plan on xz(-125.4 mm) { outline = rect(5 mm, 132.85 mm, center: [109.5 mm, 289.05 mm]) }
+  root_pad = extrude(root_plan, 1 mm)
+  // flange on the rear rail face
+  sketch rear_plan on xz(-124.4 mm) { outline = rect(19 mm, 132.85 mm, center: [116.5 mm, 289.05 mm]) }
+  rear_ear = extrude(rear_plan, 4 mm)
+  // why: two ribs on the outer face stop the thin wall bowing under the cooler. They pass between the posts, and the top one stops short of the pin seats above it
+  sketch top_rib_plan on xz(103 mm) { g = polygon([[111 mm, 315.55 mm], [117 mm, 321.55 mm], [117 mm, 330.55 mm], [111 mm, 330.55 mm]]) }
+  top_rib = extrude(top_rib_plan, 206 mm, down: true)
+  sketch low_rib_plan on xz(103 mm) { g = polygon([[111 mm, 224.55 mm], [117 mm, 230.55 mm], [117 mm, 236.55 mm], [111 mm, 236.55 mm]]) }
+  low_rib = extrude(low_rib_plan, 206 mm, down: true)
+  // M6 holes on the 10 inch rail pattern
+  sketch rail_plan on xz {
+    m6_0 = circle(d: 6.5 mm, center: [118.26 mm, 228.6 mm])
+    m6_1 = circle(d: 6.5 mm, center: [118.26 mm, 288.925 mm])
+    m6_2 = circle(d: 6.5 mm, center: [118.26 mm, 349.25 mm])
+  }
+  rail_holes = cut(rail_plan)
+  // seats for the separate board pins, pushed in from the outer face
+  // why: with no bosses on the board side, that side is flat and lies on the bed. The hexagon stops a pin turning while its screw goes in
+  sketch seat_plan on yz(111 mm) {
+    seat_f = ngon(6, across: 10.2 mm, center: [88.98 mm, 337.82 mm])
+    seat_j = ngon(6, across: 10.2 mm, center: [-43.1 mm, 337.82 mm])
+  }
+  seats = cut(seat_plan, depth: 2 mm)
+  sketch bore_plan on yz(111 mm) {
+    bore_f = circle(d: 7.1 mm, center: [88.98 mm, 337.82 mm])
+    bore_j = circle(d: 7.1 mm, center: [-43.1 mm, 337.82 mm])
+  }
+  bores = cut(bore_plan, depth: 4 mm)
+  // openings save filament and let air reach the back of the board
+  sketch window_plan on yz(111 mm) {
+    w1 = rect(42 mm, 75 mm, center: [-74 mm, 275.55 mm], corner: 10 mm)
+    w2 = rect(42 mm, 75 mm, center: [-24.7 mm, 275.55 mm], corner: 10 mm)
+    w3 = rect(42 mm, 75 mm, center: [24.7 mm, 275.55 mm], corner: 10 mm)
+    w4 = rect(42 mm, 75 mm, center: [74 mm, 275.55 mm], corner: 10 mm)
+  }
+  windows = cut(window_plan, depth: 4 mm)
+  frame print_bed = place(plate.start, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

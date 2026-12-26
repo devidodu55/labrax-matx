@@ -1,0 +1,17 @@
+partdown 3
+part "Board pin" {
+  material "PETG"
+  color "#d98a2b"
+  made by print(walls: 4, infill: 30)
+  // why: pushed through a tray from its outer face. The head sits 0.2 mm below that face, so it passes the post, and the board screw pulls it tight
+  sketch head_plan on yz(109 mm) { head_shape = ngon(6, across: 10 mm) }
+  head = extrude(head_plan, 1.8 mm)
+  // stem: through the wall and the spacer ring. why: 0.2 mm short of the board, so the board rests on the ring
+  sketch shaft_plan on yz(109 mm) { stem_shape = circle(d: 7 mm) }
+  shaft = extrude(shaft_plan, 8.2 mm, down: true)
+  // pilot hole for the case's own motherboard screw
+  sketch pilot_plan on yz(106.8 mm) { bit = circle(d: 2.8 mm) }
+  pilot = cut(pilot_plan, depth: 6 mm)
+  frame print_bed = place(head.end, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

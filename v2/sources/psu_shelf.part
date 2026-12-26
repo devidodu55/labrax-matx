@@ -1,0 +1,50 @@
+partdown 3
+part "Power supply shelf" {
+  material "PETG"
+  color "#3f8f5f"
+  made by print(walls: 4, infill: 30)
+  sketch floor_plan on xy(2 mm) { outline = rect(221.2 mm, 248.8 mm) }
+  floor_plate = extrude(floor_plan, 4 mm)
+  // front face: bolts to the rails and carries the power button
+  sketch face_plan on xz(120.4 mm) { outline = rect(252 mm, 43 mm, center: [0, 23.5 mm]) }
+  face = extrude(face_plan, 4 mm)
+  sketch rear_plan on xz(-124.4 mm) {
+    l = rect(50.25 mm, 43 mm, center: [-100.875 mm, 23.5 mm])
+    r = rect(50.25 mm, 43 mm, center: [100.875 mm, 23.5 mm])
+  }
+  // why: they reach in to 90 mm from the middle so that each one joins 20 mm of floor
+  rear_ears = extrude(rear_plan, 4 mm)
+  // side walls hold the 150 mm wide power supply
+  sketch wall_plan on xy(6 mm) {
+    l = rect(4 mm, 162.4 mm, center: [-77.75 mm, 41.2 mm])
+    r = rect(4 mm, 162.4 mm, center: [77.75 mm, 41.2 mm])
+  }
+  walls = extrude(wall_plan, 20 mm)
+  sketch gl_plan on yz(-101 mm) { g = polygon([[84 mm, 5 mm], [121 mm, 5 mm], [121 mm, 42 mm]]) }
+  gusset_left = extrude(gl_plan, 5 mm)
+  sketch gr_plan on yz(96 mm) { g = polygon([[84 mm, 5 mm], [121 mm, 5 mm], [121 mm, 42 mm]]) }
+  gusset_right = extrude(gr_plan, 5 mm)
+  // strap slots over the power supply
+  sketch strap_plan on xy(6 mm) {
+    a = rect(4 mm, 22 mm, center: [-86 mm, 0])
+    b = rect(4 mm, 22 mm, center: [86 mm, 0])
+    c = rect(4 mm, 22 mm, center: [-86 mm, 80 mm])
+    d = rect(4 mm, 22 mm, center: [86 mm, 80 mm])
+  }
+  straps = cut(strap_plan, depth: 6 mm)
+  sketch vent_plan on xy(6 mm) { v = rect(110 mm, 100 mm, center: [0, 40 mm], corner: 10 mm) }
+  vent = cut(vent_plan, depth: 6 mm)
+  // why: the lowest rail hole of the unit would leave 1 mm of plastic under it, so the middle one is used
+  sketch rail_plan on xz {
+    m6_0 = circle(d: 6.5 mm, center: [-118.26 mm, 22.225 mm])
+    m6_1 = circle(d: 6.5 mm, center: [-118.26 mm, 38.1 mm])
+    m6_2 = circle(d: 6.5 mm, center: [118.26 mm, 22.225 mm])
+    m6_3 = circle(d: 6.5 mm, center: [118.26 mm, 38.1 mm])
+  }
+  rail_holes = cut(rail_plan)
+  // 16 mm momentary push button, wired to the board's power switch pins
+  // why: the depth stops the drill at the face, or it goes on through the rear ear behind
+  button_hole = hole(face.end, at: [-95 mm, 24 mm], d: 16.2 mm, depth: 6 mm)
+  frame print_bed = place(floor_plate.start, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

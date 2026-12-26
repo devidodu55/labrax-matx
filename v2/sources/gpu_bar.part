@@ -1,0 +1,45 @@
+partdown 3
+part "Graphics card ledge" {
+  material "PETG"
+  color "#e0872f"
+  made by print(walls: 4, infill: 30)
+  // rough: height of the card's underside depends on which slot it is in; slots give about 10 mm each way
+  param ledge = 151.55 mm in 141.55..161.55 mm "Card underside height"
+  // bar that bolts across the rails, outside the tray flange
+  sketch bar_plan on xz(124.4 mm) { outline = rect(252 mm, 22 mm, center: [0, ledge - 11 mm]) }
+  bar = extrude(bar_plan, 4 mm)
+  sketch ear_plan on xz(124.4 mm) {
+    left = rect(19 mm, 32 mm, center: [-116.5 mm, ledge + 4 mm])
+    right = rect(19 mm, 32 mm, center: [116.5 mm, ledge + 4 mm])
+  }
+  ears = extrude(ear_plan, 4 mm)
+  // fills the gap on the side without a tray
+  sketch pad_plan on xz(120.4 mm) { pad = rect(15 mm, 32 mm, center: [-118.5 mm, ledge + 4 mm]) }
+  spacer = extrude(pad_plan, 4 mm)
+  // shelf under the graphics card
+  sketch shelf_plan on xy(ledge - 5 mm) { outline = rect(110 mm, 28.4 mm, center: [25 mm, -110.2 mm]) }
+  shelf = extrude(shelf_plan, 5 mm)
+  sketch rib_a on yz(-30 mm) { g = polygon([[-124.4 mm, ledge - 20 mm], [-124.4 mm, ledge - 4 mm], [-98 mm, ledge - 4 mm]]) }
+  brace_a = extrude(rib_a, 5 mm)
+  sketch rib_b on yz(22.5 mm) { g = polygon([[-124.4 mm, ledge - 20 mm], [-124.4 mm, ledge - 4 mm], [-98 mm, ledge - 4 mm]]) }
+  brace_b = extrude(rib_b, 5 mm)
+  sketch rib_c on yz(75 mm) { g = polygon([[-124.4 mm, ledge - 20 mm], [-124.4 mm, ledge - 4 mm], [-98 mm, ledge - 4 mm]]) }
+  brace_c = extrude(rib_c, 5 mm)
+  // thicker middle: the card twists a thin bar
+  sketch stiff_plan on xz(124.4 mm) { s = rect(196 mm, 18 mm, center: [0, ledge - 13 mm]) }
+  stiffener = extrude(stiff_plan, 3 mm, down: true)
+  // zip tie slots to hold the card on the shelf
+  sketch tie_plan on xy(ledge) {
+    a = rect(3 mm, 8 mm, center: [-20 mm, -106 mm])
+    b = rect(3 mm, 8 mm, center: [70 mm, -106 mm])
+  }
+  ties = cut(tie_plan, depth: 5 mm)
+  // vertical M6 slots for height adjustment
+  sketch slot_plan on xz(130 mm) {
+    s1 = slot(from: [-118.26 mm, ledge - 6 mm], to: [-118.26 mm, ledge + 14 mm], width: 6.5 mm)
+    s2 = slot(from: [118.26 mm, ledge - 6 mm], to: [118.26 mm, ledge + 14 mm], width: 6.5 mm)
+  }
+  rail_slots = cut(slot_plan, depth: 15 mm, both: true)
+  frame print_bed = place(bar.end, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

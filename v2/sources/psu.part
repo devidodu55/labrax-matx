@@ -1,0 +1,10 @@
+partdown 3
+part "Power supply" {
+  material "Stand-in" (density: 500 kg/m3)
+  color "#1f2226"
+  bought
+  // rough: plain stand-in for a part the user already owns
+  sketch plan on xy(6 mm) { outline = rect(150 mm, 160 mm, center: [0, 44.4 mm]) }
+  body = extrude(plan, 86 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
